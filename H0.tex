@@ -1,0 +1,162 @@
+\documentclass[12pt]{exam}
+\usepackage{amsthm}
+\usepackage{libertine}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage[shortlabels]{enumitem}
+\usepackage{siunitx}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{booktabs}
+
+
+\pgfplotsset{width=10cm,compat=1.9}
+\usepgfplotslibrary{external}
+\tikzexternalize
+
+\newcommand{\class}{CSC403 Research in Computational Mathematics} % This is the name of the course 
+\newcommand{\examnum}{Homework 0} % This is the name of the assignment
+\newcommand{\examdate}{9/1/2026} % This is the due date
+\newcommand{\timelimit}{}
+
+
+
+
+
+\begin{document}
+\pagestyle{plain}
+\thispagestyle{empty}
+
+\noindent
+\begin{tabular*}{\textwidth}{l @{\extracolsep{\fill}} r @{\extracolsep{6pt}} l}
+\textbf{\class} & \textbf{Name:} & \textit{Your Name Here}\\ %Your name here instead, obviously 
+\textbf{\examnum} &&\\
+\textbf{\examdate} &&\\
+\end{tabular*}\\
+\rule[2ex]{\textwidth}{2pt}
+% ---
+
+
+
+
+\begin{enumerate} %You can make lists!
+
+\item 
+
+\begin{enumerate}
+\item Factor $2^{15}-1=32767$ into a product of two smaller integers.
+
+$2^{15} - 1 = 32767$
+
+$2^{ab} - 1 = (2^b - 1)(\sum_{n=0}^{a-1}2^{an})$
+
+$2^{(3)(5)} - 1 = (2^3 - 1)(\sum_{n=0}^{5-1}2^{3n})$
+
+$(2^3 - 1)(\sum_{n=0}^{5-1}2^{3n}) = 32767$
+
+$(2^3 - 1) = 7$
+
+$(\sum_{n=0}^{5-1}2^{3n}) = 4681$
+
+\item Find an integer $x$ such that $1 < x < 2^{32767} - 1$ and $2^{32767} - 1$ is divisible by $x$.
+
+$2^n - 1 = 2^{ab} - 1$
+
+$2^{ab} - 1 = (2^b - 1)(\sum_{n=0}^{a-1}2^{an})$
+
+$2^n - 1 = (2^b -1)(\sum_{n=0}^{a-1}2^{an})$
+
+$2^{32767} - 1 = (2^7 - 1)(\sum_{n=0}^{4681-1}2^{4681n})$
+
+$2^7 - 1 = 127$
+
+
+$x = 127$
+\end{enumerate}
+
+\item Make some conjectures about the values of n for which $3^n - 1$
+\\ is prime or the values of n for which $3^n - 2^n$ is prime.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{r l r l r l}
+\toprule
+$n$ & prime? & $3^n - 1$ & prime? & $3^n - 2^n$ & prime? \\
+\midrule
+2  & yes & 8        & no & 5         & yes \\
+3  & yes & 26       & no & 19        & yes \\
+4  & no  & 80       & no & 65        & no  \\
+5  & yes & 242      & no & 211       & yes \\
+6  & no  & 728      & no & 665       & no  \\
+7  & yes & 2186     & no & 2059      & no  \\
+8  & no  & 6560     & no & 6305      & no  \\
+9  & no  & 19682    & no & 19171     & no  \\
+10 & no  & 59048    & no & 58625     & no  \\
+11 & yes & 177146   & no & 175099    & no  \\
+12 & no  & 531440   & no & 527345    & no  \\
+13 & yes & 1594322  & no & 1586131   & no  \\
+14 & no  & 4782968  & no & 4766585   & no  \\
+15 & no  & 14348906 & no & 14316139  & no  \\
+16 & no  & 43046720 & no & 42981185  & no  \\
+17 & yes & 129140162& no & 129009091 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $3^n - 1$, none of the values are prime, because the whole list is not prime even with 17 data points
+\\ For $3^n - 2^n$, the values seem to only be prime when n is prime, but that is not always the case, as seen with n=7 and n=11.
+
+\item The proof of Theorem 3 gives a method for finding a prime number
+\\ different from any in a given list of prime numbers.
+
+\begin{enumerate}
+
+\item Use this method to find a prime different from $2$, $3$, $5$, and $7$.
+\\ m = p1 + p2 + p3 + ... + pn + 1 = a prime
+\\ m = 2 * 3 * 5 * 7 + 1 = 211, which is prime.
+\item Use this method to find a prime different from $2$, $5$, and $11$.
+\\ m = p1 * p2 * p3 + 1 = a prime
+\\ m = 2 * 5 * 11 + 1 = 111, which is not prime.
+
+\end{enumerate}
+
+\item Find five consecutive integers that are not prime.
+\\ The five consecutive integers that are not prime are $24, 25, 26, 27, 28$.
+
+\item Use the table in Figure 1.1 and the discussion on p. 5 to find two
+\\ perfect numbers.
+
+If $2^n - 1 =$ prime, then $2^{n-1}(2^n -1) =$ perfect
+\\$2^5 - 1 = 31$
+\\$31 = $ prime
+\\$2^{5-1}(2^5 - 1) = 496$, which is perfect
+\\$2^7 - 1 = 127$
+\\$127 = $ prime
+\\$2^{7-1}(2^7 - 1) = 8128$, which is perfect
+
+\item The sequence 3, 5, 7 is a list of three prime numbers such that each
+\\ pair of adjacent numbers in the list differ by two. Are there any more
+\\ such "triplet primes"?
+\\ No, there are no more triplet primes, because according to mod 3, there can only be two numbers in between numbers that are divisible by 3, and since all prime numbers are odd, there can only be two odd numbers in between numbers that are divisible by 3. Therefore, there cannot be three odd numbers in a row that are prime, other than 3, 5, and 7 because 3 is the only prime number that is divisible by 3.
+
+\item A pair of distant positive integers (m,n) is called amicable if the sum
+\\ of all positive integers smaller than n that divide n is m, and the sum
+\\ of all positive integers smaller than m that divide m is n. Show that
+\\ (220, 284) is an amicable pair.
+
+$220$ factors: $1, 2, 4, 5, 10, 11, 20, 22, 44, 55, 110$
+\\ $284$ factors: $1, 2, 4, 71, 142$
+\\ $1 + 2 + 4 + 5 + 10 + 11 + 20 + 22 + 44 + 55 + 110 = 284$
+\\ $1 + 2 + 4 + 71 + 142 = 220$
+\\ $284$ and $220$ are amicable numbers.
+\end{enumerate}
+
+
+
+
+\end{document}
