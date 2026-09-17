@@ -1,0 +1,233 @@
+\documentclass[12pt]{exam}
+\usepackage{amsthm}
+\usepackage{libertine}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage[shortlabels]{enumitem}
+\usepackage{siunitx}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{listings}
+\usepackage{tikz}
+
+
+\pgfplotsset{width=10cm,compat=1.9}
+\usepgfplotslibrary{external}
+\tikzexternalize
+
+\newcommand{\class}{CSC403 Research in Computational Mathematics} % This is the name of the course 
+\newcommand{\examnum}{Homework 1, Anh Pham} % This is the name of the assignment
+\newcommand{\examdate}{September 16 2026} % This is the due date
+\newcommand{\timelimit}{}
+
+
+
+
+
+\begin{document}
+\pagestyle{plain}
+\thispagestyle{empty}
+
+\noindent
+\begin{tabular*}{\textwidth}{l @{\extracolsep{\fill}} r @{\extracolsep{6pt}} l}
+\textbf{\class} & \textbf{Name:} & \textit{Your Name Here}\\ %Your name here instead, obviously 
+\textbf{\examnum} &&\\
+\textbf{\examdate} &&\\
+\end{tabular*}\\
+\rule[2ex]{\textwidth}{2pt}
+% ---
+
+
+
+
+\begin{enumerate} %You can make lists!
+
+\item Question 2
+\begin{enumerate}
+\item Either John and Bill are both telling the truth, or neither of them is.
+\\ 
+\\J is for John telling the truth, and B is for Bill telling the truth
+\\
+\\ $(J \land B) \oplus (\lnot J \land \lnot B)$
+
+\item I'll have either fish or chicken, but I won't have both fish and mashed
+\\ potatoes.
+\\
+\\ F is I have fish, and C is I have Chicken, and M is I have mashed potatoes
+\\
+\\ $(F \lor C) \land \lnot(F \land C)$
+\item 3 is a common divisor of 6, 9, and 15.
+\\
+\\ $6, 9, 15 \in (x|x\%3=0)$
+
+\end{enumerate}
+\item 5. Which of the following expression are well-formed formulas?
+\\
+\\ a is right because it is grammatically correct for logic standards
+\\ b is incorrect because the comma between P and Q isn't grammatically correct within the formula, because you can't use a list paired with symbols in this sense
+\\ c is correct because it is grammatically correct
+\\ d is incorrect because you can't pair groups of expression like this within a logic formula
+
+\item Let T stand for the statement "Taxes will go up' and D for "The deficit will go up." What English sentences are represented by the following formulas?
+\begin{enumerate}
+    \item Taxes will go up or the deficit will go up
+    \item Taxes and the deficit cannot both go up, and taxes will go up or the deficit will go up
+    \item Taxes will go up and the deficit will not, or the deficit will go up and taxes won't go up
+\end{enumerate}
+\item 9. Identify the premises and conclusions of the following deductive
+arguments and analyze their logical forms. Do you think the reasoning
+is valid? (Although you will have only your intuition to guide you in
+answering this last question, in the next section we will develop some
+techniques for determining the validity of arguments.)
+
+\begin{enumerate}
+    \item B. The main course will be either beef or fish. The vegetable will be
+either peas or corn. We will not have both fish as a main course and
+    corn as a vegetable. Therefore, we will not have both beef as a main 
+course and peas as a vegetable.\
+\\
+\\ B = Beef, F = Fish, P = Peas, C = corn
+\\
+\\ $(B \lor F) \land (P \lor C)$
+\\ $ \lnot(F \land C) \therefore \lnot(B \land P)$
+\\ 
+\\This isn't feasible because B and P aren't bound by F and C, which makes the statement not proven
+\item C. Either John or Bill is telling the truth. Either Sam or Bill is lying.
+Therefore, either John is telling the truth or Sam is lying.
+\\
+\\ J = John is telling truth, B = Bill is telling truth, S = Sam is telling truth
+\\
+\\ $J \lor B$
+\\ $\lnot S \lor \lnot B$
+\\ $\therefore J \lor \lnot S$
+\\ The conclusion is correct because it fits within the premise's boundaries and is reasonable because it can be proven. 
+\end{enumerate}
+\item 2. Make truth tables for the following formulas:
+\begin{enumerate}
+    \item \begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$P$ & $Q$ & $\neg P$ & $Q \lor \neg P$ & $P \land (Q \lor \neg P)$ & $\neg [P \land (Q \lor \neg P)]$ \\ \hline
+T & T & F & T & T & F \\ \hline
+T & F & F & F & F & T \\ \hline
+F & T & T & T & F & T \\ \hline
+F & F & T & T & F & T \\ \hline
+\end{tabular}
+\caption{Truth table for $\neg [P \land (Q \lor \neg P)]$}
+\end{table}
+\item \begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$P$ & $Q$ & $R$ & $P \lor Q$ & $\neg P$ & $\neg P \lor R$ & $(P \lor Q) \land (\neg P \lor R)$ \\ \hline
+T & T & T & T & F & T & T \\ \hline
+T & T & F & T & F & F & F \\ \hline
+T & F & T & T & F & T & T \\ \hline
+T & F & F & T & F & F & F \\ \hline
+F & T & T & T & T & T & T \\ \hline
+F & T & F & T & T & F & F \\ \hline
+F & F & T & F & T & T & F \\ \hline
+F & F & F & F & T & F & F \\ \hline
+\end{tabular}
+\caption{Truth table for $(P \lor Q) \land (\neg P \lor R)$}
+\end{table}
+\end{enumerate}
+\item In this exercise we will use the symbol + to mean exclusive or. In
+other words, P + Q means “P or Q, but not both.”
+\begin{enumerate}
+    \item \begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+$P$ & $Q$ & $P + Q$ \\ \hline
+T & T & F \\ \hline
+T & F & T \\ \hline
+F & T & T \\ \hline
+F & F & F \\ \hline
+\end{tabular}
+\caption{Truth table for $P + Q$ (XOR)}
+\end{table}
+\item $(P \land \lnot Q) \lor (\lnot P \land Q)$
+\\
+\\ \begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$P$ & $Q$ & $\neg P$ & $\neg Q$ & $P \land \neg Q$ & $\neg P \land Q$ & $(P \land \neg Q) \lor (\neg P \land Q)$ \\ \hline
+T & T & F & F & F & F & F \\ \hline
+T & F & F & T & T & F & T \\ \hline
+F & T & T & F & F & T & T \\ \hline
+F & F & T & T & F & F & F \\ \hline
+\end{tabular}
+\caption{Truth table for $(P \land \neg Q) \lor (\neg P \land Q)$}
+\end{table}
+\end{enumerate}
+\item 4. Find a formula using only the connectives (and) and (not) that is equivalent to P (or) Q. Justify your answer with a truth table.
+\\ $ \lnot(\lnot P \land \lnot Q) $
+\\\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$P$ & $Q$ & $\neg P$ & $\neg Q$ & $\neg P \land \neg Q$ & $\neg (\neg P \land \neg Q)$ & $P \lor Q$ \\ \hline
+T & T & F & F & F & \textbf{T} & \textbf{T} \\ \hline
+T & F & F & T & F & \textbf{T} & \textbf{T} \\ \hline
+F & T & T & F & F & \textbf{T} & \textbf{T} \\ \hline
+F & F & T & T & T & \textbf{F} & \textbf{F} \\ \hline
+\end{tabular}
+\caption{Comparison of $\neg (\neg P \land \neg Q)$ and $P \lor Q$}
+\end{table}
+\item 6. Some mathematicians write P | Q to mean “P and Q are not both
+\\true.” (This connective is called nand, and is used in the study of
+\\circuits in computer science.)
+\\
+\\
+\\
+\\
+\begin{enumerate}
+
+\item
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+$P$ & $Q$ & $P \mid Q$ \\ \hline
+T & T & F \\ \hline
+T & F & T \\ \hline
+F & T & T \\ \hline
+F & F & T \\ \hline
+\end{tabular}
+\caption{Truth table for $P \mid Q$ (NAND)}
+\end{table}
+\item $\lnot (P \land Q)$
+\item Find formulas using only the connective $\mid$ that are equivalent to (not)P, P
+or Q, and P and Q.
+
+$P \mid P$
+\\$(P \mid Q) \mid (P \mid Q)$
+\\$(P \mid P) \mid (Q \mid Q)$
+\end{enumerate}
+\item 8. Use truth tables to determine which of the following formulas are
+equivalent to each other:
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$P$ & $Q$ & (a) $(P \land Q) \lor (\neg P \land \neg Q)$ & (b) $\neg P \lor Q$ & (c) $(P \lor \neg Q) \land (Q \lor \neg P)$ & (d) $\neg (P \lor Q)$ & (e) $(Q \land P) \lor \neg P$ \\ \hline
+T & T & \textbf{T} & T & \textbf{T} & F & T \\ \hline
+T & F & \textbf{F} & F & \textbf{F} & F & F \\ \hline
+F & T & \textbf{F} & T & \textbf{F} & F & T \\ \hline
+F & F & \textbf{T} & T & \textbf{T} & T & T \\ \hline
+\end{tabular}
+\caption{Truth table comparison for formulas (a) through (e)}
+\end{table}
+\end{enumerate}
+
+
+
+
+
+\end{document}
