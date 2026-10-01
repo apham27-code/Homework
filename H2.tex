@@ -1,0 +1,348 @@
+\documentclass[12pt]{exam}
+\usepackage{amsthm}
+\usepackage{libertine}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage[shortlabels]{enumitem}
+\usepackage{siunitx}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{subcaption}
+
+\pgfplotsset{width=10cm,compat=1.9}
+
+% Disable externalized TikZ images to avoid requiring shell-escape.
+% The figure generation here is done directly in the document.
+
+\newcommand{\class}{Comp Math} % This is the name of the course 
+\newcommand{\examnum}{Homework 2} % This is the name of the assignment
+\newcommand{\examdate}{9/30/2026} % This is the due date
+\newcommand{\timelimit}{}
+
+
+
+
+
+\begin{document}
+\pagestyle{plain}
+\thispagestyle{empty}
+
+\noindent
+\begin{tabular*}{\textwidth}{l @{\extracolsep{\fill}} r @{\extracolsep{6pt}} l}
+\textbf{\class} & \textbf{Name:} & \textit{Anh Pham}\\ %Your name here instead, obviously 
+\textbf{\examnum} &&\\
+\textbf{\examdate} &&\\
+\end{tabular*}\\
+\rule[2ex]{\textwidth}{2pt}
+% --
+
+
+
+\section*{Section 1.4}
+
+\subsection*{Problem 1}
+
+Let $A = \{1, 3, 12, 35\}$, $B = \{3, 7, 12, 20\}$, and $C = \{x \mid x \text{ is a prime number}\}$.
+
+\subsubsection*{(a) $A \cap B$}
+The intersection $A \cap B$ contains elements present in both $A$ and $B$:
+\[
+A \cap B = \{3, 12\}
+\]
+
+\subsubsection*{(b) $(A \cup B) \setminus C$}
+First, find $A \cup B$:
+\[
+A \cup B = \{1, 3, 7, 12, 20, 35\}
+\]
+Next, subtract all prime numbers ($C = \{2, 3, 5, 7, 11, 13, 17, 19, 23, \dots\}$). The primes in $A \cup B$ are $3$ and $7$:
+\[
+(A \cup B) \setminus C = \{1, 12, 20, 35\}
+\]
+
+\subsubsection*{(c) $A \cup (B \setminus C)$}
+First, find $B \setminus C$ by removing prime elements ($3$ and $7$) from $B$:
+\[
+B \setminus C = \{12, 20\}
+\]
+Now, take the union with $A$:
+\[
+A \cup (B \setminus C) = \{1, 3, 12, 35\} \cup \{12, 20\} = \{1, 3, 12, 20, 35\}
+\]
+
+\subsubsection*{Disjoint and Subset Relationships}
+Let $S_a = \{3, 12\}$, $S_b = \{1, 12, 20, 35\}$, and $S_c = \{1, 3, 12, 20, 35\}$.
+\begin{itemize}
+    \item \textbf{Disjoint Sets:} None of the sets are disjoint from each other, because $12 \in S_a \cap S_b \cap S_c$.
+    \item \textbf{Subsets:} 
+    \begin{itemize}
+        \item $S_a \subseteq S_c$ (since $\{3, 12\} \subseteq \{1, 3, 12, 20, 35\}$)
+        \item $S_b \subseteq S_c$ (since $\{1, 12, 20, 35\} \subseteq \{1, 3, 12, 20, 35\}$)
+        \item $A \subseteq S_c$ (since $A = \{1, 3, 12, 35\} \subseteq \{1, 3, 12, 20, 35\}$)
+    \end{itemize}
+\end{itemize}
+
+---
+
+\subsection*{Problem 8}
+
+\subsubsection*{(a) Verify: $(A \setminus B) \cap C = (A \cap C) \setminus B$}
+Using the identity $X \setminus Y = X \cap Y^c$:
+\begin{align*}
+(A \setminus B) \cap C &= (A \cap B^c) \cap C && \text{(Definition of set difference)} \\
+&= (A \cap C) \cap B^c && \text{(Associative and commutative laws of } \cap\text{)} \\
+&= (A \cap C) \setminus B && \text{(Definition of set difference)}
+\end{align*}
+
+\subsubsection*{(b) Verify: $(A \cap B) \setminus B = \emptyset$}
+Using set algebra:
+\begin{align*}
+(A \cap B) \setminus B &= (A \cap B) \cap B^c && \text{(Definition of set difference)} \\
+&= A \cap (B \cap B^c) && \text{(Associative law of } \cap\text{)} \\
+&= A \cap \emptyset && \text{(Complement law: } B \cap B^c = \emptyset\text{)} \\
+&= \emptyset && \text{(Domination law)}
+\end{align*}
+
+\subsubsection*{(c) Verify: $A \setminus (A \setminus B) = A \cap B$}
+Using set algebra:
+\begin{align*}
+A \setminus (A \setminus B) &= A \setminus (A \cap B^c) && \text{(Definition of set difference)} \\
+&= A \cap (A \cap B^c)^c && \text{(Definition of set difference)} \\
+&= A \cap (A^c \cup (B^c)^c) && \text{(De Morgan's law)} \\
+&= A \cap (A^c \cup B) && \text{(Double complement law)} \\
+&= (A \cap A^c) \cup (A \cap B) && \text{(Distributive law)} \\
+&= \emptyset \cup (A \cap B) && \text{(Complement law)} \\
+&= A \cap B && \text{(Identity law)}
+\end{align*}
+
+---
+
+\subsection*{Problem 14}
+
+Use Venn diagrams to show that $A \Delta (B \Delta C) = (A \Delta B) \Delta C$:
+
+\begin{figure}[htbp]
+  \centering
+  % Left Hand Side: A \Delta (B \Delta C)
+  \begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.8]
+      % Region: Only A
+      \begin{scope}
+        \clip (0,0) circle (1.2cm);
+        \fill[gray!40] (0,0) circle (1.2cm);
+        \fill[white] (1.2,0) circle (1.2cm);
+        \fill[white] (0.6,-1) circle (1.2cm);
+      \end{scope}
+
+      % Region: Only B
+      \begin{scope}
+        \clip (1.2,0) circle (1.2cm);
+        \fill[gray!40] (1.2,0) circle (1.2cm);
+        \fill[white] (0,0) circle (1.2cm);
+        \fill[white] (0.6,-1) circle (1.2cm);
+      \end{scope}
+
+      % Region: Only C
+      \begin{scope}
+        \clip (0.6,-1) circle (1.2cm);
+        \fill[gray!40] (0.6,-1) circle (1.2cm);
+        \fill[white] (0,0) circle (1.2cm);
+        \fill[white] (1.2,0) circle (1.2cm);
+      \end{scope}
+
+      % Region: A \cap B \cap C
+      \begin{scope}
+        \clip (0,0) circle (1.2cm);
+        \clip (1.2,0) circle (1.2cm);
+        \fill[gray!40] (0.6,-1) circle (1.2cm);
+      \end{scope}
+
+      % Circle Outlines
+      \draw[thick] (0,0) circle (1.2cm) node[above left] {$A$};
+      \draw[thick] (1.2,0) circle (1.2cm) node[above right] {$B$};
+      \draw[thick] (0.6,-1) circle (1.2cm) node[below] {$C$};
+    \end{tikzpicture}
+    \caption*{$A \Delta (B \Delta C)$}
+  \end{subfigure}
+  \hfill
+  % Right Hand Side: (A \Delta B) \Delta C
+  \begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.8]
+      % Region: Only A
+      \begin{scope}
+        \clip (0,0) circle (1.2cm);
+        \fill[gray!40] (0,0) circle (1.2cm);
+        \fill[white] (1.2,0) circle (1.2cm);
+        \fill[white] (0.6,-1) circle (1.2cm);
+      \end{scope}
+
+      % Region: Only B
+      \begin{scope}
+        \clip (1.2,0) circle (1.2cm);
+        \fill[gray!40] (1.2,0) circle (1.2cm);
+        \fill[white] (0,0) circle (1.2cm);
+        \fill[white] (0.6,-1) circle (1.2cm);
+      \end{scope}
+
+      % Region: Only C
+      \begin{scope}
+        \clip (0.6,-1) circle (1.2cm);
+        \fill[gray!40] (0.6,-1) circle (1.2cm);
+        \fill[white] (0,0) circle (1.2cm);
+        \fill[white] (1.2,0) circle (1.2cm);
+      \end{scope}
+
+      % Region: A \cap B \cap C
+      \begin{scope}
+        \clip (0,0) circle (1.2cm);
+        \clip (1.2,0) circle (1.2cm);
+        \fill[gray!40] (0.6,-1) circle (1.2cm);
+      \end{scope}
+
+      % Circle Outlines
+      \draw[thick] (0,0) circle (1.2cm) node[above left] {$A$};
+      \draw[thick] (1.2,0) circle (1.2cm) node[above right] {$B$};
+      \draw[thick] (0.6,-1) circle (1.2cm) node[below] {$C$};
+    \end{tikzpicture}
+    \caption*{$(A \Delta B) \Delta C$}
+  \end{subfigure}
+\end{figure}
+
+Since both final diagrams shade the exact same regions (elements belonging to only one set, or elements belonging to all three sets), $A \Delta (B \Delta C) = (A \Delta B) \Delta C$.
+
+---
+
+\section*{Section 1.5}
+
+\subsection*{Problem 2}
+
+Analyze the logical forms of the given statements:
+
+\subsubsection*{(a) Mary will sell her house only if she can get a good price and find a nice apartment.}
+Let:
+\begin{itemize}
+    \item $P$: Mary will sell her house.
+    \item $Q$: Mary can get a good price.
+    \item $R$: Mary can find a nice apartment.
+\end{itemize}
+Logical form:
+\[
+P \rightarrow (Q \land R)
+\]
+
+\subsubsection*{(b) Having both a good credit history and an adequate down payment is a necessary condition for getting a mortgage.}
+Let:
+\begin{itemize}
+    \item $M$: Getting a mortgage.
+    \item $C$: Having a good credit history.
+    \item $D$: Having an adequate down payment.
+\end{itemize}
+Logical form:
+\[
+M \rightarrow (C \land D)
+\]
+
+\subsubsection*{(c) John will drop out of school, unless someone stops him.}
+Rephrased: "If no one stops John, then he will drop out of school."
+
+Let:
+\begin{itemize}
+    \item $D$: John will drop out of school.
+    \item $S$: Someone stops John.
+\end{itemize}
+Logical form:
+\[
+\neg S \rightarrow D \quad (\text{or equivalently, } \neg D \rightarrow S \text{ or } D \lor S)
+\]
+
+\subsubsection*{(d) If $x$ is divisible by either 4 or 6, then it isn't prime.}
+Let:
+\begin{itemize}
+    \item $P_4$: $x$ is divisible by 4.
+    \item $P_6$: $x$ is divisible by 6.
+    \item $R$: $x$ is prime.
+\end{itemize}
+Logical form:
+\[
+(P_4 \lor P_6) \rightarrow \neg R
+\]
+
+---
+
+\subsection*{Problem 8}
+
+\subsubsection*{(a) Show that $(P \rightarrow Q) \land (Q \rightarrow R)$ is equivalent to $(P \rightarrow R) \land [(P \leftrightarrow Q) \lor (R \leftrightarrow Q)]$.}
+
+Using a truth table:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c||c|c||c|c|c|c||c|}
+\hline
+$P$ & $Q$ & $R$ & $P \rightarrow Q$ & $Q \rightarrow R$ & \textbf{LHS} & $P \rightarrow R$ & $P \leftrightarrow Q$ & $R \leftrightarrow Q$ & \textbf{RHS} \\
+\hline
+T & T & T & T & T & \textbf{T} & T & T & T & \textbf{T} \\
+T & T & F & T & F & \textbf{F} & F & T & F & \textbf{F} \\
+T & F & T & F & T & \textbf{F} & T & F & F & \textbf{F} \\
+T & F & F & F & T & \textbf{F} & F & F & T & \textbf{F} \\
+F & T & T & T & T & \textbf{T} & T & F & T & \textbf{T} \\
+F & T & F & T & F & \textbf{F} & T & F & F & \textbf{F} \\
+F & F & T & T & T & \textbf{T} & T & T & F & \textbf{T} \\
+F & F & F & T & T & \textbf{T} & T & T & T & \textbf{T} \\
+\hline
+\end{tabular}
+\end{table}
+
+Since the LHS and RHS columns are identical in all rows, the expressions are logically equivalent.
+
+\subsubsection*{(b) Show that $(P \rightarrow Q) \lor (Q \rightarrow R)$ is a tautology.}
+
+Using conditional equivalences:
+\begin{align*}
+(P \rightarrow Q) \lor (Q \rightarrow R) &\equiv (\neg P \lor Q) \lor (\neg Q \lor R) && \text{(Conditional Law)} \\
+&\equiv \neg P \lor (Q \lor \neg Q) \lor R && \text{(Associative/Commutative Laws)} \\
+&\equiv \neg P \lor \text{True} \lor R && \text{(Negation Law)} \\
+&\equiv \text{True} && \text{(Domination Law)}
+\end{align*}
+Since the result is always True, $(P \rightarrow Q) \lor (Q \rightarrow R)$ is a tautology.
+
+---
+
+\subsection*{Problem 12}
+
+Determine which of the following formulas are equivalent:
+\begin{enumerate}
+    \item[(a)] $P \rightarrow (Q \rightarrow R)$
+    \item[(b)] $Q \rightarrow (P \rightarrow R)$
+    \item[(c)] $(P \rightarrow Q) \land (P \rightarrow R)$
+    \item[(d)] $(P \land Q) \rightarrow R$
+    \item[(e)] $P \rightarrow (Q \land R)$
+\end{enumerate}
+
+\paragraph{Analysis:}
+\begin{itemize}
+    \item $P \rightarrow (Q \rightarrow R) \equiv \neg P \lor \neg Q \lor R \equiv (P \land Q) \rightarrow R \equiv Q \rightarrow (P \rightarrow R)$
+    \item $(P \rightarrow Q) \land (P \rightarrow R) \equiv \neg P \lor (Q \land R) \equiv P \rightarrow (Q \land R)$
+\end{itemize}
+
+\paragraph{Conclusion:}
+\begin{itemize}
+    \item \textbf{Group 1:} (a), (b), and (d) are equivalent to each other.
+    \item \textbf{Group 2:} (c) and (e) are equivalent to each other.
+\end{itemize}
+
+\end{document}
+
+
+
+
+
+
+\end{document}
