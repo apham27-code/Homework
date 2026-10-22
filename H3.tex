@@ -1,0 +1,138 @@
+\documentclass[12pt]{article}
+\usepackage{amsthm}
+\usepackage{libertine}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage[shortlabels]{enumitem}
+\usepackage{siunitx}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{listings}
+\usepackage{tikz}
+
+\pgfplotsset{width=10cm,compat=1.9}
+\usepgfplotslibrary{external}
+\tikzexternalize
+
+\newcommand{\class}{Computational Mathematics} % This is the name of the course 
+\newcommand{\examnum}{Homework 3} % This is the name of the assignment
+\newcommand{\examdate}{10/21/26} % This is the due date
+\newcommand{\timelimit}{}
+
+\begin{document}
+\pagestyle{plain}
+\thispagestyle{empty}
+
+\noindent
+\begin{tabular*}{\textwidth}{l @{\extracolsep{\fill}} r @{\extracolsep{6pt}} l}
+\textbf{\class} & \textbf{Name:} & \textit{Anh Pham}\\ %Your name here instead, obviously 
+\textbf{\examnum} &&\\
+\textbf{\examdate} &&\\
+\end{tabular*}\\
+\rule[2ex]{\textwidth}{2pt}
+% ---
+
+\begin{enumerate} %You can make lists!
+
+\item Show by induction that $2^n < n!$ for all $n \geq 4$.
+    \begin{enumerate}
+        \item Base Case: $2^4 < 4!$ is $16 < 24$
+        \item Inductive Hypothesis:
+        \\$n = k \geq 4$ so $2^k < k!$
+        \item Inductive Step: $2^{k+1} < (k + 1)!$
+        \item Proof: 
+        \\$2^{k+1} = 2 \cdot 2^k$\\$2 \cdot 2^k < 2 \cdot k!$
+        \\$(k + 1)! = (k + 1) \cdot k \cdot (k - 1) \dots 3 \cdot 2 \cdot 1$\\$k! = k \cdot (k - 1) \dots 3 \cdot 2 \cdot 1$
+        \\$2 < (k + 1)$\\$2 \cdot k! < (k + 1) \cdot k!$
+        \\$2 \cdot 2^k < (k + 1) \cdot k!$\\$2^{k+1} < (k + 1)!$
+    \end{enumerate}
+
+\item Show by induction that $f_{0} + \dots + f_{n}=f_{n+2}-1$ in the Fibonacci sequence.
+    \begin{enumerate}
+        \item Base Case: $f_{0} = f_{2} - 1$ is $0 = 1 - 1$
+        \item Inductive Hypothesis:
+        \\$f_{0} + \dots + f_{k}=f_{k+2}-1$
+        \item Inductive Step: $f_{0} + \dots + f_{k+1}=f_{(k+1)+2}-1$
+        \item Proof:
+        \\$f_{0} + \dots + f_{k+1} = f_{0} + \dots + f_{k} + f_{k+1}$
+        \\$f_{0} + \dots + f_{k} + f_{k+1} = f_{k+2}-1 + f_{k+1}$\\$f_{k+2} + f_{k+1} - 1 = f_{(k+1) + 1} + f_{k+1} - 1$
+        \\$f_{n} + f_{n+1} = f_{n+2}$\\Since$n = k + 1$then$f_{k+1}+f_{(k+1)+1} = f_{(k+1)+2}$\\$f_{(k+1) + 1} + f_{k+1} - 1 = f_{(k+1)+2}-1$
+    \end{enumerate}
+
+\item Consider an alternative Fibonacci sequence, starting with 0, 2. Can you
+\\prove the analogue of theorem 25? Generalize the result as far as you can.
+    \begin{enumerate}
+        \item Base Case: $0^{2}=0 \cdot 2$ is $0 = 0$
+        \item Inductive Hypothesis:
+        \\$(f_{0})^{2}+(f_{1})^{2}+...+(f_{k})^{2}=f_{k}f_{k+1}$
+        \item Inductive Step: $(f_{0})^{2}+(f_{1})^{2}+...+(f_{k+1})^{2}=f_{k+1}f_{(k+1)+1}$
+        \item Proof:
+        \\ $(f_{0})^{2}+(f_{1})^{2}+...+(f_{k+1})^{2} = (f_{0})^2 + (f_{1})^2 +...+ (f_{k})^2 + (f_{k+1})^2$
+        \\ $(f_{0})^2 + (f_{1})^2 +...+ (f_{k})^2 + (f_{k+1})^2 = f_{k}f_{k+1} + (f_{k+1})^2$
+        \\ $f_{k}f_{k+1} + (f_{k+1})^2 = f_{k+1}(f_{k+1}+f_{k})$
+        \\ $f_{k+1}(f_{k+1}+f_{k}) = f_{k+1}f_{k+2}$
+        \\ $f_{k+1}f_{k+2} = f_{k+1}f_{(k+1)+1}$
+        \item The base case is always true if the first number is 0, or if both numbers are the same. If not, then the base case isn't true.
+    \end{enumerate}
+
+\item Show by induction that a finite set with $n$ elements has exactly $2^n$ subsets.
+    \begin{enumerate}
+        \item Base Case ($n = 0$): A set with $0$ elements is the empty set $\emptyset$, which has exactly one subset ($\emptyset$). Since $2^0 = 1$, the base case holds.
+        \item Inductive Hypothesis: Assume that any finite set with $k$ elements has exactly $2^k$ subsets.
+        \item Inductive Step: Let $A$ be a set with $k+1$ elements. Choose an element $x \in A$ and let $A' = A \setminus \{x\}$, so $A'$ has $k$ elements. 
+        \item Proof: Subsets of $A$ can be divided into two disjoint collections:
+        \begin{itemize}
+            \item Subsets that do \textbf{not} contain $x$: These are precisely the subsets of $A'$, and by the inductive hypothesis, there are $2^k$ such subsets.
+            \item Subsets that \textbf{do} contain $x$: Each such subset is formed by taking a subset of $A'$ and adding $x$ to it. There are also $2^k$ such subsets.
+        \end{itemize}
+        Total number of subsets of $A$ is $2^k + 2^k = 2 \cdot 2^k = 2^{k+1}$. Thus, the claim holds for $k+1$.
+    \end{enumerate}
+
+\item Prove that $\frac{1}{1\cdot2} + \frac{1}{2\cdot3} + \frac{1}{3\cdot4} + \dots + \frac{1}{n(n+1)} = \frac{n}{n+1}$.
+    \begin{enumerate}
+        \item Base Case ($n = 1$): Left-hand side is $\frac{1}{1\cdot2} = \frac{1}{2}$. Right-hand side is $\frac{1}{1+1} = \frac{1}{2}$. They are equal, so the base case holds.
+        \item Inductive Hypothesis: Assume the formula holds for $n = k$:
+        $$\sum_{i=1}^{k} \frac{1}{i(i+1)} = \frac{k}{k+1}$$
+        \item Inductive Step: For $n = k+1$, we add the $(k+1)$-th term to both sides:
+        $$\sum_{i=1}^{k+1} \frac{1}{i(i+1)} = \frac{k}{k+1} + \frac{1}{(k+1)(k+2)}$$
+        \item Proof: Finding a common denominator for the right-hand side gives:
+        $$\frac{k(k+2) + 1}{(k+1)(k+2)} = \frac{k^2 + 2k + 1}{(k+1)(k+2)} = \frac{(k+1)^2}{(k+1)(k+2)} = \frac{k+1}{(k+1)+1}$$
+        This matches the target formula for $n = k+1$.
+    \end{enumerate}
+
+\item True or false: Every flying polka-dotted elephant in this room is smoking a cigar.
+    \begin{enumerate}
+        \item Answer: \textbf{True}.
+        \item Proof: In classical logic, a conditional statement of the form $\forall x (P(x) \implies Q(x))$ is vacuously true if the antecedent $P(x)$ is false for all elements in the domain. Since there are no flying polka-dotted elephants in this room, the statement is vacuously true.
+    \end{enumerate}
+
+\item[4.15] Criticize the following ``proof.'' 
+\begin{quote}
+\textbf{Claim:} $\sum_{i=1}^{\infty} \frac{1}{i} < \infty$. \\
+\textbf{Proof:} Let $S(n) = \sum_{i=1}^{n} \frac{1}{i}$, and consider the statement asserting $S(n) < \infty$. This statement is true for $n = 1$, since $\frac{1}{1} = 1 < \infty$. And if it is true for $n$, then it is true for $n + 1$, since the next sum $S(n+1) = \sum_{i=1}^{n+1} \frac{1}{i}$ is equal to the previous sum $\sum_{i=1}^{n} \frac{1}{i}$ plus the next term $\frac{1}{n+1}$, or in other words, $S(n+1) = S(n) + \frac{1}{n+1}$, and this is the sum of two finite numbers. So $S(1)$ is true, and $S(n)$ implies $S(n+1)$. So we have therefore proved $\sum_{i=1}^{\infty} \frac{1}{i} < \infty$ by induction. $\square$
+\end{quote}
+    \begin{enumerate}
+        \item \textbf{Critique and Analysis:} The flaw comes from a fundamental misunderstanding of what mathematical induction proves versus the definition of an infinite series.
+        \item \textbf{What Induction Proves:} Mathematical induction proves that a property $P(n)$ holds for every \textit{finite} integer $n \geq 1$. The predicate $S(n) < \infty$ is true for every individual finite integer $n$ because the sum of $n$ finite numbers is always finite. Thus, induction establishes that $\forall n \in \mathbb{N}, S(n) = \sum_{i=1}^n \frac{1}{i} < \infty$. However, induction does \textit{not} allow taking the limit as $n \to \infty$ to claim the infinite sum itself is finite.
+        \item \textbf{Definition of Infinite Series:} An infinite series is defined as the limit of its partial sums: $\sum_{i=1}^{\infty} \frac{1}{i} = \lim_{n \to \infty} S(n)$. An infinite sequence of finite numbers can grow without bound (diverge to $+\infty$), as is the case with the harmonic series.
+    \end{enumerate}
+
+\item[4.17] Prove that the least-number principle, the common induction principle, and the strong induction principle are all equivalent. Assuming any one of them, you can prove the others.
+    \begin{enumerate}
+        \item \textbf{Definitions:} 
+        \begin{itemize}
+            \item \textbf{Least-Number Principle (LNP):} Every non-empty subset $S \subseteq \mathbb{N}$ has a least element.
+            \item \textbf{Common Induction Principle (CIP):} If $1 \in S$ and $(\forall k \in \mathbb{N}, k \in S \implies k + 1 \in S)$, then $S = \mathbb{N}$.
+            \item \textbf{Strong Induction Principle (SIP):} If for all $k \in \mathbb{N}$, $\{1, 2, \dots, k-1\} \subseteq S$ implies $k \in S$, then $S = \mathbb{N}$.
+        \end{itemize}
+        \item \textbf{Proof of $\text{LNP} \implies \text{CIP}$:} Assume LNP holds. Let $S \subseteq \mathbb{N}$ such that $1 \in S$ and $k \in S \implies k+1 \in S$. Suppose for contradiction that $S \neq \mathbb{N}$. Then $T = \mathbb{N} \setminus S$ is non-empty. By LNP, $T$ has a least element $m$. Since $1 \in S$, $m > 1$, so $m-1 \ge 1$. Since $m$ is the least element of $T$, $m-1 \notin T$, meaning $m-1 \in S$. By the inductive property, $(m-1)+1 = m \in S$, contradicting $m \in T$. Thus $S = \mathbb{N}$.
+        \item \textbf{Proof of $\text{CIP} \implies \text{SIP}$:} Assume CIP holds. Let $S \subseteq \mathbb{N}$ satisfy the strong induction hypothesis. Define $S^* = \{n \in \mathbb{N} : \{1, \dots, n\} \subseteq S\}$. By CIP, $1 \in S^*$. If $n \in S^*$, then $\{1, \dots, n\} \subseteq S$, which implies $n+1 \in S$, and hence $\{1, \dots, n+1\} \subseteq S$, so $n+1 \in S^*$. Thus $S^* = \mathbb{N}$, giving $S = \mathbb{N}$.
+        \item \textbf{Proof of $\text{SIP} \implies \text{LNP}$:} Assume SIP holds. Let $T \subseteq \mathbb{N}$ be non-empty and suppose $T$ has no least element. Let $S = \mathbb{N} \setminus T$. For any $k \in \mathbb{N}$, if $\{1, \dots, k-1\} \subseteq S$, then $k \notin T$ (otherwise $k$ would be the least element of $T$). Thus $k \in S$. By SIP, $S = \mathbb{N}$, so $T = \emptyset$, a contradiction. Therefore, $T$ has a least element.
+    \end{enumerate}
+
+\end{enumerate}
+
+\end{document}
